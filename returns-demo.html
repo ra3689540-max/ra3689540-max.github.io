@@ -1,0 +1,101 @@
+<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>Returns Insights, clickable demo | Rizwan Ashraf</title>
+<meta name=description content="Click a month or a product and every card follows. A demo of my Power BI returns page, with invented data.">
+<meta property="og:title" content="Returns Insights, clickable demo"><meta property="og:description" content="Click a month or a product and every card follows. Demo of a Power BI page, with invented data."><meta property="og:type" content=website>
+<meta property="og:url" content="https://ra3689540-max.github.io/returns-demo.html"><meta property="og:image" content="https://ra3689540-max.github.io/img/returns-demo.jpg"><meta name="twitter:card" content=summary_large_image>
+<style>html,body{margin:0;height:100%;background:#0B1B33}body{display:flex;flex-direction:column;font-family:"Segoe UI",system-ui,sans-serif}
+#bar{flex:none;display:flex;flex-wrap:wrap;gap:4px 24px;align-items:center;padding:10px 18px;color:#DBEAFE;font-size:15px}#bar b{color:#fff}#bar a{color:#FBBF24;font-weight:600;margin-left:auto}
+@media(min-width:900px){#sw{display:none}}#box{flex:1;min-height:0;overflow:auto;position:relative}#in{position:relative;margin:0 auto;overflow:hidden}*{box-sizing:border-box}
+#dash{position:absolute;left:0;top:0;width:2150px;height:1080px;background:#EEF2F7;font-family:"Segoe UI",system-ui,sans-serif;color:#0F172A;transform-origin:0 0;overflow:hidden}
+#dash .menu{position:absolute;left:0;top:0;width:225px;height:1080px;background:#0F2A4A;padding:14px}
+#dash .logo{color:#fff;font-weight:800;font-size:20px;letter-spacing:.04em;background:#0B1F3A;border-radius:14px;padding:20px 16px;height:140px;margin-bottom:20px}
+#dash .logo small{display:block;font-weight:500;font-size:13px;color:#BFDBFE;letter-spacing:0;margin-top:8px;line-height:1.5}
+#dash .mi{height:66px;margin-bottom:14px;border-radius:10px;background:#F1F5F9;color:#0F2A4A;font-weight:600;font-size:15px;display:flex;align-items:center;justify-content:center;text-align:center}
+#dash .mi.on{background:#2563EB;color:#fff}
+#dash .head{position:absolute;left:241px;top:0;width:1897px;height:122px;border-radius:0 0 18px 18px;background:linear-gradient(100deg,#10274A,#1E3A8A);color:#fff;padding:16px 28px}
+#dash .head b{font-size:40px;line-height:1.1;display:block}#dash .head span{font-size:19px;color:#BFDBFE}
+#dash .months{position:absolute;left:816px;top:34px;display:flex;gap:4px}
+#dash .mb{width:81px;height:56px;border:1px solid #93C5FD66;background:#1B3563;color:#fff;font-weight:700;font-size:17px;display:flex;align-items:center;justify-content:center;cursor:pointer;user-select:none}
+#dash .mb.on{background:#38BDF8;color:#0B1F3A}
+#dash .dd{position:absolute;left:1758px;top:24px;width:366px;color:#fff;font-size:15px;font-weight:600;z-index:5}
+#dash .dd .box{margin-top:5px;background:#fff;color:#0F172A;height:42px;border-radius:4px;padding:0 14px;display:flex;align-items:center;justify-content:space-between;font-size:19px;cursor:pointer}
+#dash .dd .list{background:#fff;color:#0F172A;border-radius:0 0 8px 8px;box-shadow:0 18px 40px #0F172A55;overflow:hidden}
+#dash .dd .list div{padding:8px 14px;font-size:18px;cursor:pointer}#dash .dd .list div:hover,#dash .dd .list div.hot{background:#DBEAFE}
+#dash .c{position:absolute;background:#fff;border:1px solid #E2E8F0;border-radius:16px;box-shadow:0 6px 18px #0F172A12;padding:16px 20px}
+#dash .k{border-top:5px solid var(--a);top:150px;width:368px;height:172px}
+#dash .k h4{margin:0;color:var(--a);font-size:17px;letter-spacing:.05em}
+#dash .k .n{font-size:46px;font-weight:800;line-height:1.15;margin-top:6px}
+#dash .k .d{font-size:16px;color:#475569}
+#dash .k .f{position:absolute;left:20px;right:20px;bottom:13px;display:flex;justify-content:space-between;font-size:16px;color:#334155}
+#dash .k .f b{color:var(--a);background:color-mix(in srgb,var(--a) 14%,#fff);border-radius:12px;padding:1px 12px}
+#dash h3{margin:0 0 8px;font-size:22px;display:flex;justify-content:space-between;align-items:center}
+#dash h3 i{font-style:normal;font-size:14px;font-weight:600;color:#334155;background:#EEF2F7;border-radius:12px;padding:3px 12px}
+#dash .r{display:flex;align-items:center;border-top:1px solid #E8EDF3}
+#dash .bar{border-radius:7px}
+#dash .bf{flex:1;display:flex;align-items:center}
+#dash .bf>div{flex:1;display:flex;align-items:center;gap:7px;font-weight:700}
+#dash .bf .L{justify-content:flex-end;color:#B45309}#dash .bf .R{color:#2563EB}
+#dash .bf hr{width:2px;border:0;background:#94A3B8;margin:0;flex:none}
+#dash .pill{color:#fff;font-weight:700;border-radius:10px;text-align:center}
+#dash .foot{position:absolute;left:20px;bottom:10px;font-size:13px;color:#64748B}
+</style>
+<div id=bar><span><b>Clickable demo.</b> Pick a month or a product at the top and every card follows. All numbers are invented.<span id=sw> Swipe sideways to see more.</span></span><a href="https://ra3689540-max.github.io/#pipeline">How the pipeline works</a></div>
+<div id=box><div id=in><div id=dash></div></div></div><script>/* Demo version of the Returns Insights page. Every number here is invented (fixed random seed). */
+const MON=["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov"].map(m=>m+" 26"),
+SZ=["XS","S","M","L","XL","2XL","3XL"],
+RS=["Too small","Too large","Not as described","Changed mind","Quality or defect","Ordered the wrong thing","Style, fabric or colour","Wrong item sent","Other"],
+RC=["#F59E0B","#2563EB","#7C3AED","#0D9488","#DC2626","#0891B2","#DB2777","#EA580C","#94A3B8"],
+// name, code, units a month, return rate, share too small, share too large, $ kept per return avoided
+PR=[["Classic Tee","CT",430,.13,.37,.13,11],["Oxford Shirt","OS",300,.18,.42,.12,19],["Pleated Skirt","PK",250,.21,.15,.37,21],["Yoga Legging","YL",210,.17,.30,.27,16],["Summer Dress","SD",150,.29,.14,.43,26],["Polo Shirt","PS",230,.10,.21,.23,14],["Knit Sweater","KS",130,.15,.36,.13,24],["Wool Coat","WC",90,.14,.12,.13,48],["Linen Trouser","LT",110,.15,.14,.34,22],["Denim Skirt","DK",80,.12,.22,.19,18]];
+let sd=20261226;const rnd=()=>((sd=(sd*1664525+1013904223)>>>0)/4294967296);
+const SEAS=[.62,.7,.88,1,1.12,1.3,1.18,1.06,.95,1,1.2],RM=[1.38,1.05,.96,.94,.97,.92,1.02,1.06,1.03,1,.95],REST=[.29,.24,.16,.12,.11,.02,.06],
+zS=[.02,.09,.18,.24,.22,.15,.1],zL=[.12,.24,.25,.19,.11,.06,.03],zN=[.06,.16,.25,.24,.16,.08,.05],rows=[],sold=PR.map(p=>MON.map((_,m)=>Math.round(p[2]*SEAS[m]*(.93+.14*rnd()))));
+PR.forEach((p,i)=>MON.forEach((_,m)=>RS.forEach((_,r)=>SZ.forEach((_,z)=>{const n=sold[i][m]*p[3]*RM[m],sh=r==0?p[4]*zS[z]:r==1?p[5]*zL[z]:(1-p[4]-p[5])*REST[r-2]*zN[z];for(const[c,w]of[["BLK",.62],["NVY",.38]]){const q=Math.floor(n*sh*w+rnd());if(q)rows.push({i,m,r,z,sku:p[1]+"-"+c+"-"+SZ[z],q})}}))));
+[2,3,4,5,6,7,8].forEach((m,j)=>rows.push({i:3,m,r:7,z:2,sku:"YL-GRY-M",q:2}));
+const sum=(a,f)=>a.reduce((t,x)=>t+f(x),0),F=n=>Math.round(n).toLocaleString("en-US"),PC=x=>Math.round(x*100)+"%";
+const TOT=PR.map((_,i)=>sum(rows.filter(x=>x.i==i),x=>x.q));
+function metrics(f){
+ const R=rows.filter(x=>(f.m==null||x.m==f.m)&&(f.p==null||x.i==f.p)),ms=f.m==null?MON.map((_,i)=>i):[f.m],ps=f.p==null?PR.map((_,i)=>i):[f.p];
+ const prod=ps.map(i=>{const a=R.filter(x=>x.i==i),g=r=>sum(a.filter(x=>x.r==r),x=>x.q);return{i,r:sum(a,x=>x.q),u:sum(ms,m=>sold[i][m]),s:g(0),l:g(1)}});
+ const r=sum(prod,x=>x.r),u=sum(prod,x=>x.u),s=sum(prod,x=>x.s),l=sum(prod,x=>x.l),q=sum(R.filter(x=>x.r==4||x.r==7),x=>x.q);
+ const by=RS.map((_,k)=>sum(R.filter(x=>x.r==k),x=>x.q)),sz=SZ.map((_,z)=>[0,1].map(k=>sum(R.filter(x=>x.r==k&&x.z==z),x=>x.q)));
+ const S={};R.forEach(x=>{const o=S[x.sku]??={k:x.sku,i:x.i,r:0,w:0,b:{}};o.r+=x.q;if(x.r==7)o.w+=x.q;o.b[x.r]=(o.b[x.r]||0)+x.q});
+ return{f,n:ms.length,r,u,s,l,bad:q*1.05,gain:sum(prod,x=>(x.s+x.l)/3*PR[x.i][6]),prod,by,sz,sku:Object.values(S)}}
+const mixN=(a,b,k)=>a+(b-a)*k;
+function blend(A,B,k){if(k<=0)return A;if(k>=1)return B;const o={...B};["r","u","s","l","bad","gain"].forEach(x=>o[x]=mixN(A[x],B[x],k));o.by=B.by.map((v,i)=>mixN(A.by[i],v,k));o.sz=B.sz.map((v,i)=>v.map((w,j)=>mixN(A.sz[i][j],w,k)));
+ if(A.prod.length==B.prod.length)o.prod=B.prod.map((p,i)=>{const c={i:p.i};["r","u","s","l"].forEach(x=>c[x]=mixN(A.prod[i][x],p[x],k));return c});return o}
+const fit=p=>p.s+p.l<.3*p.r?["Not size","#64748B"]:p.s>=1.5*p.l?["Runs small","#D97706"]:p.l>=1.5*p.s?["Runs large","#2563EB"]:["Both ways","#7C3AED"];
+const bfly=(s,l,mx,h,t,fs)=>`<div class=bf style="font-size:${fs}px"><div class=L>${t(s)}<div class=bar style="height:${h}px;width:${s/mx*76}%;background:#F59E0B;border-radius:7px 0 0 7px"></div></div><hr style="height:${h+10}px"><div class=R><div class=bar style="height:${h}px;width:${l/mx*76}%;background:#2563EB;border-radius:0 7px 7px 0"></div>${t(l)}</div></div>`;
+function html(M,ui={}){
+ const f=M.f,chip=(f.m==null?"Jan - Nov 2026":MON[f.m].replace(" "," 20"))+(f.p==null?"":" · "+PR[f.p][0]),P=M.prod;
+ const w=[...P].sort((a,b)=>b.r/b.u-a.r/a.u)[0],K=(x,c,t,n,d,a,b)=>`<div class="c k" style="left:${x}px;--a:${c}"><h4>${t}</h4><div class=n>${n}</div><div class=d>${d}</div><div class=f><span>${a}</span><b>${b}</b></div></div>`;
+ const card=(x,y,w,h,t,b,ft="")=>`<div class=c style="left:${x}px;top:${y}px;width:${w}px;height:${h}px"><h3>${t}<i>${chip}</i></h3>${b}<div class=foot>${ft}</div></div>`;
+ const order=[...P].sort((a,b)=>TOT[b.i]-TOT[a.i]),mx=Math.max(...P.flatMap(p=>[p.s/p.r,p.l/p.r]),.01);
+ const rc=q=>q>=.2?["#FEE2E2","#B91C1C"]:q>=.15?["#FEF3C7","#92400E"]:["#D1FAE5","#047857"];
+ const left=`<div class=r style="border:0;font-size:13px;font-weight:800;color:#64748B;letter-spacing:.06em;padding:4px 6px 6px"><div style="width:160px">PRODUCT</div><div style="width:92px;text-align:right">RETURNED</div><div style="width:96px;text-align:center">RATE</div><div style="flex:1;text-align:right;padding-right:10px">TOO SMALL</div><div style="flex:1;padding-left:10px">TOO LARGE</div><div style="width:122px;text-align:center">FIT</div></div>`+
+ order.map(p=>{const q=p.r/p.u,c=rc(q),v=fit(p);return`<div class=r style="height:59px;font-size:19px;font-weight:700;padding:0 6px"><div style="width:160px">${PR[p.i][0]}</div><div style="width:82px;text-align:right">${F(p.r)}</div><div style="width:72px;margin:0 12px 0 22px;text-align:center;border-radius:12px;background:${c[0]};color:${c[1]};font-size:17px;padding:2px 0">${PC(q)}</div>${bfly(p.s/p.r,p.l/p.r,mx,24,PC,17)}<div class=pill style="width:118px;margin-left:8px;background:${v[1]};font-size:16px;padding:5px 0">${v[0]}</div></div>`}).join("");
+ const ri=M.by.map((v,k)=>[v,k]).sort((a,b)=>(a[1]==8)-(b[1]==8)||b[0]-a[0]),rm=Math.max(...M.by);
+ const why=ri.map(([v,k])=>`<div class=r style="height:31px;font-size:15.5px;gap:10px"><div style="width:180px;font-weight:600">${RS[k]}</div><div style="flex:1"><div class=bar style="height:17px;width:${v/rm*100}%;background:${RC[k]}"></div></div><div style="width:48px;text-align:right;color:#475569">${F(v)}</div><b style="width:44px;text-align:right">${PC(v/M.r)}</b></div>`).join("");
+ const zm=Math.max(...M.sz.flat(),1),size=`<div style="font-size:14px;font-weight:600;margin-bottom:4px"><span style="color:#B45309">■ Too small</span> &nbsp; <span style="color:#2563EB">■ Too large</span></div>`+M.sz.map((v,z)=>`<div class=r style="height:36px"><b style="width:52px;font-size:17px">${SZ[z]}</b>${bfly(v[0],v[1],zm,20,F,15)}</div>`).join("");
+ const wr=M.sku.filter(x=>x.w>=3).sort((a,b)=>b.w-a.w).slice(0,1),tp=[...M.sku].sort((a,b)=>b.r-a.r).slice(0,wr.length?6:8),tm=tp[0].r;
+ const sr=(k,n,w,c,t)=>`<div class=r style="height:32px;font-size:15.5px;gap:10px"><b style="width:120px">${k}</b><div style="flex:1"><div class=bar style="height:16px;width:${w}%;background:${c}"></div></div><b style="width:36px;text-align:right">${n}</b><div style="width:160px;text-align:right;color:#475569">${t}</div></div>`,sh=(t,c)=>`<div style="font-size:12.5px;font-weight:800;letter-spacing:.06em;color:${c};padding:6px 0 4px">${t}</div>`;
+ const skus=(wr.length?sh("WRONG ITEM SENT: CHECK THE LABEL","#DC2626")+wr.map(x=>sr(x.k,x.w,100,"#DC2626",PR[x.i][0])).join(""):"")+sh("MOST RETURNED","#BE185D")+tp.map(x=>{const b=Object.entries(x.b).sort((a,b)=>b[1]-a[1])[0];return sr(x.k,x.r,x.r/tm*100,"#DB2777",PC(b[1]/x.r)+" "+RS[b[0]].toLowerCase())}).join("");
+ const val=p=>(p.s+p.l)/3*PR[p.i][6],g=[...P].sort((a,b)=>val(b)-val(a))[0],nm=t=>P.filter(p=>fit(p)[0]==t).map(p=>PR[p.i][0]).join(", ");
+ const li=(c,t)=>`<div class=r style="padding:11px 0;font-size:17px;line-height:1.35;gap:13px;align-items:flex-start"><span style="flex:none;width:11px;height:11px;border-radius:50%;background:${c};margin-top:7px"></span><span>${t}</span></div>`;
+ const act=li("#7C3AED",`Start with <b>${PR[g.i][0]}</b>: better size advice is worth the most, about <b>$${F(Math.round(val(g)/100)*100)}</b>.`)+li("#F59E0B",nm("Runs small")?`Runs small, tell buyers to size up: <b>${nm("Runs small")}</b>.`:"No product clearly runs small.")+li("#2563EB",nm("Runs large")?`Runs large, correct the size chart: <b>${nm("Runs large")}</b>.`:"No product clearly runs large.")+li("#DC2626",wr.length?`Check the label of <b>${wr[0].k}</b>: ${wr[0].w} buyers got the wrong item.`:"No item code has 3 or more wrong items.");
+ const menu=["Sales","Product Scorecard","Returns Insights","Finance","Bank","Inventory","Sales Forecasting","Sales Budget","FOH Budget","Vendor","Costing"];
+ return`<div class=menu><div class=logo>ODOO OVERVIEW<small>Amazon · Shopify · eBay<br>● Demo data</small></div>${menu.map(x=>`<div class="mi${x=="Returns Insights"?" on":""}">${x}</div>`).join("")}</div>
+ <div class=head><b>Returns Insights</b><span>Why items come back, and what to fix</span></div>
+ <div class=months>${MON.map((m,i)=>`<div class="mb${f.m==i?" on":""}" data-m=${i}>${m}</div>`).join("")}</div>
+ <div class=dd>Product<div class=box data-dd=1>${f.p==null?"All":PR[f.p][0]}<span>⌄</span></div>${ui.open?`<div class=list><div data-p=-1>All</div>${PR.map((p,i)=>`<div data-p=${i} class="${ui.hot==i?"hot":""}">${p[0]}</div>`).join("")}</div>`:""}</div>`+
+ K(241,"#E11D48","RETURNED ITEMS",F(M.r),"Items that came back","Sold in the same months",F(M.u))+K(623,"#2563EB","RETURN RATE",(M.r/M.u*100).toFixed(1)+"%","Came back ÷ sold","Highest: "+PR[w.i][0],PC(w.r/w.u))+
+ K(1005,"#D97706","SIZE PROBLEMS",PC((M.s+M.l)/M.r),"Too small or too large","Too small "+PC(M.s/M.r),"Too large "+PC(M.l/M.r))+K(1387,"#059669","CAN BE SOLD AGAIN",PC(1-M.bad/M.r),"Came back in good condition","Damaged or defective",F(M.bad))+
+ K(1770,"#7C3AED","POSSIBLE GAIN","$"+F(Math.round(M.gain/100)*100),"If a third fewer come back for size","Average a month","$"+F(M.gain/M.n))+
+ card(241,342,850,728,"Which products run small or large",left,"Bars = share of that product's returns")+card(1101,342,518,356,"Why items come back",why)+card(1629,342,509,356,"Small or large, by size",size)+
+ card(1101,708,518,362,"SKUs to check",skus)+card(1629,708,509,362,"What to do",act)}
+
+const f={m:null,p:null},ui={open:false},el=document.getElementById("dash"),box=document.getElementById("box"),inn=document.getElementById("in");let cur=metrics(f),raf;
+// fits the window; on a phone it keeps a readable size and scrolls sideways
+const fitW=()=>{const w=box.clientWidth,h=box.clientHeight,k=w<900?Math.min(Math.max(h/1090,.45),.7):Math.max(Math.min(w/2150,Math.max(h/1080,.45)),.45);el.style.transform=`scale(${k})`;inn.style.width=2150*k+"px";inn.style.height=1080*k+"px"};onresize=fitW;fitW();
+if(box.clientWidth<900)box.scrollLeft=235*inn.offsetWidth/2150;
+function go(){const A=cur,B=metrics({...f}),t0=performance.now();cancelAnimationFrame(raf);(function s(t){const k=Math.min(1,Math.max(0,(t-t0)/450));el.innerHTML=html(cur=blend(A,B,1-(1-k)**3),ui);if(k<1)raf=requestAnimationFrame(s)})(t0)}
+el.onclick=e=>{const d=e.target.closest("[data-m],[data-p],[data-dd]")?.dataset;if(!d){if(ui.open){ui.open=false;go()}return}if(d.m!=null)f.m=f.m==+d.m?null:+d.m;if(d.dd)ui.open=!ui.open;if(d.p!=null){f.p=+d.p<0?null:+d.p;ui.open=false}go()};go()</script></html>
